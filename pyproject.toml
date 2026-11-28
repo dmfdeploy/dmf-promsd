@@ -33,6 +33,8 @@ version = {file = ["VERSION"]}
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+# Ruff would read notebooks, but the mark check in CI can't decode their JSON.
+extend-exclude = ["*.ipynb"]
 
 [tool.ruff.lint]
 select = [
