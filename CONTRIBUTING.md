@@ -56,13 +56,18 @@ scripts/check.sh
 CI runs the same script, so a green run here means the `test` job passes. The
 script takes about five seconds. It stops at the first failing step:
 
-1. It fails on any tracked Python file over 400 lines.
-2. It runs `ruff format --check .`.
-3. It runs `ruff check .`.
-4. It runs `pytest -q`, which has about 80 tests.
+1. It runs `ruff format --check .`.
+2. It runs `ruff check .`.
+3. It runs `pytest -q`, which has about 80 tests.
 
 To fix a formatting failure, run `ruff format .` and check the result with
 `git diff`.
+
+Run `scripts/check.sh` to check the function rules. For the policy, see
+[CODE-PRINCIPLES](https://github.com/dmfdeploy/dmfdeploy/blob/main/docs/CODE-PRINCIPLES.md).
+A required check fails a PR that raises the number of `# noqa` marks for those
+rules. The `long-files` job warns on each changed file of more than 400 lines,
+and a file's length never fails a PR.
 
 CI also runs additional checks outside this script, and you don't need to run
 them before you push. The `working-model` job confirms that the working-model
