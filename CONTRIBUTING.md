@@ -53,8 +53,8 @@ Run one script from the repository root, with the virtual environment active:
 scripts/check.sh
 ```
 
-CI runs the same script, so a green run here means the `test` job passes. The
-script takes about five seconds. It stops at the first failing step:
+The `test` job in CI runs the same script. The script takes about five seconds.
+It stops at the first failing step:
 
 1. It runs `ruff format --check .`.
 2. It runs `ruff check .`.
@@ -65,9 +65,10 @@ To fix a formatting failure, run `ruff format .` and check the result with
 
 Run `scripts/check.sh` to check the function rules. For the policy, see
 [CODE-PRINCIPLES](https://github.com/dmfdeploy/dmfdeploy/blob/main/docs/CODE-PRINCIPLES.md).
-A required check fails a PR that raises the number of `# noqa` marks for those
-rules. The `long-files` job warns on each changed file of more than 400 lines,
-and a file's length never fails a PR.
+On a PR, a step in the `test` job fails if the PR raises the number of `# noqa`
+marks for those rules. Only CI runs this step, so a green local run doesn't
+cover it. The `long-files` job warns on each changed file of more than 400
+lines, and a file's length never fails a PR.
 
 CI also runs additional checks outside this script, and you don't need to run
 them before you push. The `working-model` job confirms that the working-model
