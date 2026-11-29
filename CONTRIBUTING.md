@@ -65,9 +65,12 @@ To fix a formatting failure, run `ruff format .` and check the result with
 
 Run `scripts/check.sh` to check the function rules. For the policy, see
 [CODE-PRINCIPLES](https://github.com/dmfdeploy/dmfdeploy/blob/main/docs/CODE-PRINCIPLES.md).
-On a PR, a step in the `test` job fails if the PR raises the number of `# noqa`
-marks for those rules. Only CI runs this step, so a green local run doesn't
-cover it. The `long-files` job warns on each changed file of more than 400
+On a PR, a step in the `test` job fails if the PR's code breaks those rules
+more often than its base. Ruff does the counting, with every suppression comment
+ignored. Only CI runs this step, so a green local run doesn't cover it. Review
+still checks a PR that fixes one breach and adds another, a change to the ruff
+settings that hides a breach, and Python files that ruff doesn't read, such as
+`.pyw` files. The `long-files` job warns on each changed file of more than 400
 lines, and a file's length never fails a PR.
 
 CI also runs additional checks outside this script, and you don't need to run
